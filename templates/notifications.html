@@ -1,0 +1,168 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="notifications-page">
+    <h2 class="page-title">Notifications</h2>
+
+    {% if notifications %}
+        <div class="notifications-list">
+            {% for note in notifications %}
+            <div class="notification-card {{ note.status }}">
+                <div class="notification-profile">
+                    <img src="{{ url_for('static', filename='images/profile/' ~ note.profile_image) }}" alt="Profile Image">
+                </div>
+                <div class="notification-content">
+                    <p class="notification-message">
+                        {% if note.status == 'accepted' %}
+                            ✅ {{ note.sender_name }} accept's the  request for "<strong>{{ note.trip }}</strong>".
+                        {% elif note.status == 'rejected' %}
+                            ❌ {{ note.sender_name }} reject's the  request for "<strong>{{ note.trip }}</strong>".
+                        {% endif %}
+                    </p>
+                    <span class="notification-status">{{ note.status|capitalize }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-notifications">No new notifications.</p>
+    {% endif %}
+</section>
+
+<!-- Major Travelling Places -->
+    <section class="places-carousel">
+        <h2>Major Travelling Places in India</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev">❮</button>
+    
+            <div class="carousel-track">
+                <!-- Place cards -->
+                <!-- Each card has .place-card structure -->
+                <!-- Add 15 cards -->
+                <!-- SAMPLE CARDS BELOW (you'll add images later) -->
+                
+                <div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/bibi-ka-maqbara-photo2.jpg') }}" alt="Bibi Ka Maqbara">
+    <div class="place-info">
+        <h3>Bibi Ka Maqbara</h3>
+        <p>Chhatrapati Sambhajinagar</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Mumbai_03-2016_30_Gateway_of_India.jpg') }}" alt="Gateway of India">
+    <div class="place-info">
+        <h3>Gateway of India</h3>
+        <p>Mumbai, Maharashtra</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/indiagate.jpg') }}" alt="India Gate">
+    <div class="place-info">
+        <h3>India Gate</h3>
+        <p>New Delhi</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/tajmahal.webp') }}" alt="Taj Mahal">
+    <div class="place-info">
+        <h3>Taj Mahal</h3>
+        <p>Agra, Uttar Pradesh</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/hampi.jpg') }}" alt="Hampi Ruins">
+    <div class="place-info">
+        <h3>Hampi Ruins</h3>
+        <p>Hampi, Karnataka</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/1_Jaisalmer_istock_1929884010.jpg') }}" alt="Jaisalmer Fort">
+    <div class="place-info">
+        <h3>Jaisalmer Fort</h3>
+        <p>Rajasthan</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/alleppey-backwater-tour.jpg') }}" alt="Alleppey Backwaters">
+    <div class="place-info">
+        <h3>Alleppey Backwaters</h3>
+        <p>Kerala</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/ladakh.jpg') }}" alt="Leh Ladakh">
+    <div class="place-info">
+        <h3>Leh-Ladakh</h3>
+        <p>Jammu & Kashmir</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/darj.jpg') }}" alt="Darjeeling Hills">
+    <div class="place-info">
+        <h3>Darjeeling Hills</h3>
+        <p>West Bengal</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/baga.avif') }}" alt="Goa Beach">
+    <div class="place-info">
+        <h3>Baga Beach</h3>
+        <p>Goa</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/varanasi.jpg') }}" alt="Ghats of Varanasi">
+    <div class="place-info">
+        <h3>Ghats of Varanasi</h3>
+        <p>Uttar Pradesh</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/rishikesh.jpg') }}" alt="Rishikesh">
+    <div class="place-info">
+        <h3>Rishikesh</h3>
+        <p>Uttarakhand</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Udaipur_City_Palace.jpg') }}" alt="City Palace">
+    <div class="place-info">
+        <h3>City Palace</h3>
+        <p>Udaipur, Rajasthan</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/gulmarg-jummu-kashmir-baner.jpg') }}" alt="Gulmarg">
+    <div class="place-info">
+        <h3>Gulmarg</h3>
+        <p>Kashmir</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg') }}" alt="Living Root Bridges">
+    <div class="place-info">
+        <h3>Living Root Bridges</h3>
+        <p>Meghalaya</p>
+    </div>
+</div>
+    
+            <button class="carousel-btn next">❯</button>
+        </div>
+    </section>
+
+{% endblock %}

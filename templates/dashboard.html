@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+
+<h2 class="page-title">Dashboard</h2>
+
+<h3 style="margin-bottom: 25px;">Welcome, {{ user.username }} 👋</h3>
+
+<div class="card-grid">
+
+    <!-- Create Trip -->
+    <div class="card" onclick="location.href='/create-trip'">
+        <img src="{{ url_for('static', filename='images/dashboard/road-trip_4793486.png') }}">
+        <h3>Create Trip</h3>
+        <p>Plan a new journey.</p>
+    </div>
+
+    <!-- your Trip -->
+    <div class="card" onclick="document.getElementById('my-trips').scrollIntoView({ behavior: 'smooth' });">
+        <img src="{{ url_for('static', filename='images/dashboard/yourtrips.png') }}">
+    <h3>Your Trips</h3>
+    <p>Manage your travel plans.</p>
+</div>
+
+
+
+    <!-- Matches -->
+    <div class="card" onclick="location.href='/matches'">
+               <img src="{{ url_for('static', filename='images/image_for_work/person_15487649.png') }}">
+
+        <h3>Matches</h3>
+        <p>Find travel companions.</p>
+    </div>
+
+
+    <!-- Messages -->
+    <div class="card" onclick="location.href='/chat'">
+                <img src="{{ url_for('static', filename='images/dashboard/conversation_5703038.png') }}">
+
+        <h3>Messages</h3>
+        <p>Chat with travelers.</p>
+    </div>
+
+    
+
+    <!-- Check Requests -->
+    <div class="card" onclick="location.href='/requests'">
+                <img src="{{ url_for('static', filename='images/image_for_work/partnership_9246239.png') }}">
+
+        <h3>Check Requests</h3>
+        <p>Check who sent a connection request.</p>
+    </div>
+
+    <!-- Profile -->
+    <div class="card" onclick="location.href='/profile '">
+               <img src="{{ url_for('static', filename='images/image_for_work/followers_11390519.png') }}">
+
+        <h3>Profile</h3>
+        <p>View your Profile.</p>
+    </div>
+
+</div>
+
+<!-- ✅ MOVE THIS INSIDE -->
+<h2 id="my-trips" class="page-title">Your Trips</h2>
+
+{% if trips %}
+    {% for trip in trips %}
+
+<div class="trip-card">
+
+    <!-- LEFT -->
+    <div class="trip-left">
+        <img src="{{ url_for('static', filename='images/profile/' + trip.user.profile_image) }}">
+    </div>
+
+    <!-- MIDDLE (3 ROWS) -->
+    <div class="trip-middle">
+        <h3>{{ trip.user.username }}</h3>
+        <p>📍 {{ trip.user.last_location }}</p>
+        <p class="trip-route">🧭 {{ trip.from_location }} → {{ trip.to_location }}</p>
+    </div>
+
+    <!-- RIGHT (3 ROWS) -->
+    <div class="trip-right">
+        <p>📅 Date: {{ trip.date }}</p>
+        <p>💰 Budget: ₹{{ trip.budget }}</p>
+        <p>🎒 Style: {{ trip.travel_style }}</p>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="trip-actions">
+        
+        <a href="/delete_trip/{{ trip.id }}" class="btn delete-btn">Delete Trip</a>
+    </div>
+
+</div>
+
+{% endfor %}
+{% else %}
+    <p>No trips created yet.</p>
+{% endif %}
+
+</section>
+
+{% endblock %}

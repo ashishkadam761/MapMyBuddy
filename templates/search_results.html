@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+
+<h2 class="page-title">Search Results for "{{ query }}"</h2>
+
+{% if results %}
+
+<div class="matches-grid">
+
+{% for trip in results %}
+
+<div class="match-card">
+
+    <div class="match-top">
+
+        <!-- PROFILE IMAGE -->
+        <div class="match-img">
+            <img src="{{ url_for('static', filename='images/profile/' + (trip.profile_image or 'default.jpg')) }}">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="match-details">
+            <h3>{{ trip.username }}</h3>
+
+            <p><strong>From:</strong> {{ trip.from_location }}</p>
+            <p><strong>To:</strong> {{ trip.to_location }}</p>
+            <p><strong>Date:</strong> {{ trip.date }}</p>
+            <p><strong>Budget:</strong> ₹{{ trip.budget }}</p>
+            <p><strong>Style:</strong> {{ trip.style }}</p>
+        </div>
+
+    </div>
+
+    <!-- VIEW PROFILE BUTTON -->
+    <div class="match-action">
+        <a href="{{ url_for('view_profile', user_id=trip.user_id, trip_id=trip.trip_id) }}">
+            <button>View Profile</button>
+        </a>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+<p>No results found</p>
+{% endif %}
+
+</section>
+
+{% endblock %}

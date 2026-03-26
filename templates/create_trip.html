@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+
+<h2 class="page-title">Create Trip</h2>
+
+<div class="form-box">
+
+<form method="POST" action="/create-trip">
+
+    <input type="text" name="current_location" placeholder="Your Current Location (e.g. Aurangabad)" required>
+
+<input type="text" name="from_location" placeholder="From (e.g. Pune)" required>
+
+<input type="text" name="to_location" placeholder="To (e.g. Goa)" required>
+
+<input type="date" name="date" required>
+
+<input type="number" name="budget" placeholder="Budget (₹)" required>
+
+    <select name="travel_style" required>
+        <option value="">Select Travel Style</option>
+        <option>Adventure</option>
+        <option>Luxury</option>
+        <option>Budget</option>
+    </select>
+
+    <button type="submit">Create Trip</button>
+
+</form>
+
+</div>
+
+</section>
+
+{% endblock %}

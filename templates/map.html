@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- Map Container -->
+<div id="map" style="height: 500px; width: 100%; border-radius: 10px;"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // ✅ Get users from Flask
+    var users = {{ users | tojson }};
+    console.log("Users:", users);
+
+    // ✅ Create Map
+    var map = L.map('map').setView([18.5204, 73.8567], 6);
+
+    // ✅ Add tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // ✅ City → coordinates
+    function getCoordinates(city) {
+        const locations = {
+            "Pune": [18.5204, 73.8567],
+            "Mumbai": [19.0760, 72.8777],
+            "Delhi": [28.7041, 77.1025],
+            "Aurangabad": [19.8762, 75.3433]
+        };
+        return locations[city] || [20.5937, 78.9629];
+    }
+
+    // ✅ Add markers
+    users.forEach(function(user, index) {
+
+    let baseCoords = getCoordinates(user.location);
+
+    let coords = [
+        baseCoords[0] + (index * 0.01),
+        baseCoords[1] + (index * 0.01)
+    ];
+
+    let isCurrentUser = user.id == {{ current_user_id }};
+
+    let popupContent = `
+<div class="map-card">
+
+    <div class="map-header">
+        ${isCurrentUser ? "You (" + user.username + ")" : user.username}
+    </div>
+
+    <div class="map-body">
+        <p>📍 ${user.location}</p>
+
+        ${
+            user.from_location
+            ? `<p>🧭 ${user.from_location} → ${user.to_location}</p>`
+            : `<p style="color:gray;">No trip created</p>`
+        }
+
+        <p>📅 ${user.date || "-"}</p>
+        <p>💰 ₹${user.budget || "-"}</p>
+        <p>🎒 ${user.style || "-"}</p>
+    </div>
+
+    <div class="map-actions">
+
+    ${
+        isCurrentUser
+        ? `<button class="map-btn self-btn" onclick="window.location.href='/requests'">
+            Check Requests
+           </button>`
+        : user.trip_id
+            ? `
+               
+               <button class="map-btn" 
+                       onclick="window.location.href='/profile/${user.id}/${user.trip_id}'">
+                   View Profile
+               </button>
+              `
+            : `<button class="map-btn disabled-btn">No Trip</button>`
+    }
+
+</div>
+
+</div>
+`;
+
+    L.marker(coords)
+        .addTo(map)
+        .bindPopup(popupContent);
+
+});
+
+</script>
+
+{% endblock %}

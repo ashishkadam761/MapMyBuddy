@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="signup-page">
+  <h2 class="page-title">Create Your Account</h2>
+
+  <div class="form-box">
+    <form method="POST" action="/signup">
+
+      <input type="text" name="username" placeholder="Full Name" required>
+
+      <input type="email" name="email" placeholder="Email" required>
+
+      <input type="password" name="password" placeholder="Password" required>
+
+      <input type="number" name="age" placeholder="Age" min="0">
+
+      <select name="travel_style" required>
+        <option value="">Select Travel Style</option>
+        <option>Adventure</option>
+        <option>Luxury</option>
+        <option>Budget</option>
+      </select>
+
+      <select name="budget" required>
+        <option value="">Select Budget</option>
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+
+      <input type="text" name="interests" placeholder="Interests (comma separated)">
+
+      <button type="submit">Create Account</button>
+
+    </form>
+  </div>
+</section>
+{% endblock %}

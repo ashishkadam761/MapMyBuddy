@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+<h2 class="page-title">Incoming Requests</h2>
+
+{% if requests %}
+
+<div class="matches-grid">
+
+{% for req in requests %}
+
+<div class="match-card">
+
+    <div class="match-top">
+
+        <!-- IMAGE -->
+        <div class="match-img">
+            <img src="{{ url_for('static', filename='images/profile/' + req.profile_image) }}">
+        </div>
+
+        <!-- INFO -->
+        <div class="match-details">
+    <h3>{{ req.username }}</h3>
+
+    <p>{{ req.age }} years</p>
+
+    <p><strong>Route:</strong> {{ req.from_location }} → {{ req.to_location }}</p>
+
+    <p><strong>Date:</strong> {{ req.date }}</p>
+
+    <p><strong>Interests:</strong> {{ req.interests }}</p>
+</div>
+
+    </div>
+
+<!-- ACTION BUTTONS -->
+<div class="match-action">
+
+    {% if req.status == 'pending' %}
+    <form action="{{ url_for('match.accept_request', req_id=req.id) }}" method="POST">
+        <button type="submit">Accept</button>
+    </form>
+
+    <form action="{{ url_for('match.reject_request', req_id=req.id) }}" method="POST">
+        <button type="submit" style="background:red;">Reject</button>
+    </form>
+    {% else %}
+    <p style="font-weight:bold; color:green;">
+        {{ req.status|capitalize }}
+    </p>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+<p>No incoming requests</p>
+{% endif %}
+
+</section>
+
+{% endblock %}

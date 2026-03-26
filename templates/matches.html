@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+<h2 class="page-title">Your Matches</h2>
+
+{% if matches %}
+
+<div class="matches-grid">
+
+{% for trip in matches %}
+<div class="match-card">
+
+    <!-- TOP ROW -->
+    <div class="match-top">
+
+        <!-- LEFT IMAGE -->
+        <div class="match-img">
+            <img src="{{ url_for('static', filename='images/profile/' + trip.profile_image) }}">
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="match-details">
+            <h3>{{ trip.username }}</h3>
+            <p>Age: {{ trip.age }}</p>
+            <p class="trip-info">
+    Matched for: {{ trip.from_location }} → {{ trip.to_location }}
+</p>
+
+<p class="trip-date">
+    Date: {{ trip.date }}
+</p>
+
+            <p><strong>Route:</strong> {{ trip.from_location }} → {{ trip.to_location }}</p>
+            <p><strong>Budget:</strong> {{ trip.budget }}</p>
+            <p><strong>Style:</strong> {{ trip.style }}</p>
+
+            <p><strong>Interests:</strong> {{ trip.interests }}</p>
+        </div>
+
+    </div>
+
+    <!-- BUTTON (BOTTOM CENTER) -->
+    <div class="match-action">
+        {% if trip.request_sent %}
+    {% if trip.request_status == "pending" %}
+        <button disabled>Request Sent</button>
+    {% elif trip.request_status == "accepted" %}
+        <button disabled style="background:green;color:white;">
+            Accepted by {{ trip.receiver_username }}
+        </button>
+    {% elif trip.request_status == "rejected" %}
+        <button disabled style="background:red;color:white;">
+            Rejected by {{ trip.receiver_username }}
+        </button>
+    {% endif %}
+{% else %}
+<form action="{{ url_for('match.send_request', user_id=trip.user_id, trip_id=trip.trip_id) }}" method="GET">        <button type="submit">Send Request</button>
+    </form>
+{% endif %}
+    </div>
+
+</div>
+{% endfor %}   <!-- ✅ CORRECT -->
+
+</div>
+
+{% else %}
+<p>No matches found yet.</p>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

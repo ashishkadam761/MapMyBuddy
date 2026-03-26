@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+
+<h2 class="page-title">Search Results for "{{ query }}"</h2>
+
+{% if results %}
+
+<div class="matches-grid">
+
+{% for trip in results %}
+
+<div class="match-card">
+
+    <div class="match-details">
+        <p><strong>From:</strong> {{ trip.from_location }}</p>
+        <p><strong>To:</strong> {{ trip.to_location }}</p>
+        <p><strong>Date:</strong> {{ trip.date }}</p>
+        <p><strong>Budget:</strong> ₹{{ trip.budget }}</p>
+        <p><strong>Style:</strong> {{ trip.travel_style }}</p>
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<p>No trips found</p>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

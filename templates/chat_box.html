@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<section class="page-container">
+<h2 class="page-title">Chats</h2>
+
+{% if users %}
+    <div class="chat-list">
+
+    {% for user in users %}
+        <a href="{{ url_for('chat.chat_with_user', user_id=user.id) }}" class="chat-user">
+            
+            <img src="{{ url_for('static', filename='images/profile/' + user.profile_image) }}">
+            
+            <div>
+                <h3>{{ user.username }}</h3>
+                <p>Start conversation</p>
+            </div>
+
+        </a>
+    {% endfor %}
+
+    </div>
+
+{% else %}
+    <p>No chats yet.</p>
+{% endif %}
+
+</section>
+
+{% endblock %}

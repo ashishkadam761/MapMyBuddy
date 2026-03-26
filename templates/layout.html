@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapMyBuddy</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <!-- JS -->
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <a href="{{ url_for('home') }}">
+                    <span class="map">MapMy</span><span class="buddy">Buddy</span>
+                </a>
+            </div>
+
+            <div class="burger" id="burger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+
+                {% if session.get("user_id") %}
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('create_trip') }}">Create Trip</a></li>
+                    <li><a href="{{ url_for('matches') }}">Matches</a></li>
+                    <li><a href="{{ url_for('match.view_requests') }}">Requests</a></li>
+                    
+                    <!-- Notifications Badge -->
+                    <li>
+                        <a href="{{ url_for('match.notifications') }}">
+                            Notifications
+                            {% if notifications and notifications|length > 0 %}
+                                <span class="badge">{{ notifications|length }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    <li><a href="{{ url_for('chat_list') }}">Chat</a></li>
+                    <li><a href="{{ url_for('profile') }}">Profile</a></li>
+                    <li><a href="{{ url_for('map_view') }}">Map</a></li>
+                    <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+                    <li><a href="{{ url_for('auth.signup') }}">Register</a></li>
+                {% endif %}
+
+            </ul>
+        </div>
+    </header>
+
+    <!-- ✅ FLASH MESSAGES HERE -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                <p class="flash {{ messages[0][0] }}">{{ messages[0][1] }}</p>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+
+            <!-- Navbar Section -->
+            <div class="footer-nav">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                {% if session.get("user_id") %}
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('create_trip') }}">Create Trip</a></li>
+                    <li><a href="{{ url_for('matches') }}">Matches</a></li>
+                    <li><a href="{{ url_for('chat_list') }}">Chat</a></li>
+                    <li><a href="{{ url_for('profile') }}">Profile</a></li>
+                    <li><a href="{{ url_for('map_view') }}">Map</a></li>
+                    <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+                    <li><a href="{{ url_for('auth.signup') }}">Register</a></li>
+                {% endif %}
+            </div>
+
+            <!-- Divider -->
+            <div class="footer-divider"></div>
+
+            <!-- Tourist Places Section -->
+            <div class="footer-places">
+                <div class="place-column">
+                    <p>Goa</p>
+                    <p>Manali</p>
+                    <p>Jaipur</p>
+                    <p>Varanasi</p>
+                    <p>Shimla</p>
+                </div>
+                <div class="place-column">
+                    <p>Leh</p>
+                    <p>Rishikesh</p>
+                    <p>Udaipur</p>
+                    <p>Ooty</p>
+                    <p>Agra</p>
+                </div>
+                <div class="place-column">
+                    <p>Kochi</p>
+                    <p>Mysore</p>
+                    <p>Kodaikanal</p>
+                    <p>Darjeeling</p>
+                    <p>Hampi</p>
+                </div>
+                <div class="place-column">
+                    <p>Kolkata</p>
+                    <p>Chennai</p>
+                    <p>Delhi</p>
+                    <p>Mumbai</p>
+                    <p>Amritsar</p>
+                </div>
+                <div class="place-column">
+                    <p>Pune</p>
+                    <p>Hyderabad</p>
+                    <p>Jaisalmer</p>
+                    <p>Coorg</p>
+                    <p>Munnar</p>
+                </div>
+                <div class="place-column">
+                    <p>Shillong</p>
+                    <p>Aizawl</p>
+                    <p>Gangtok</p>
+                    <p>Bodh Gaya</p>
+                    <p>Rajgir</p>
+                </div>
+                <div class="place-column">
+                    <p>Kanyakumari</p>
+                    <p>Madurai</p>
+                    <p>Cherrapunji</p>
+                    <p>Puri</p>
+                    <p>Bhubaneswar</p>
+                </div>
+                <div class="place-column">
+                    <p>Andaman</p>
+                    <p>Nicobar</p>
+                    <p>Gokarna</p>
+                    <p>Rameswaram</p>
+                    <p>Alleppey</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="footer-social">
+            <a href="#"><img src="{{ url_for('static', filename='images/footter_icons/5296499_fb_facebook_facebook logo_icon.ico') }}" alt="Facebook"></a>
+            <a href="#"><img src="{{ url_for('static', filename='images/footter_icons/3689123.png') }}" alt="Instagram"></a>
+            <a href="#"><img src="{{ url_for('static', filename='images/footter_icons/317750_linkedin_icon.png') }}" alt="LinkedIn"></a>
+            <a href="#"><img src="{{ url_for('static', filename='images/footter_icons/1220340_gmail_google_mail_icon.png') }}" alt="Mail"></a>
+            <a href="#"><img src="{{ url_for('static', filename='images/footter_icons/291716_github_logo_social network_social_icon.png') }}" alt="Github"></a>
+        </div>
+    </footer>
+
+</body>
+</html>

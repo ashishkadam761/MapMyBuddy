@@ -1,0 +1,287 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- HERO SLIDESHOW -->
+
+<section class="hero">
+
+<div class="hero-slideshow">
+
+<img src="{{ url_for('static', filename='images/imagesforhomepage/Auli_bb6e96a646.png') }}"  class="slide active first-slide">
+
+<img src="{{ url_for('static', filename='images/imagesforhomepage/24387.jpg') }}" class="slide">
+<img src="{{ url_for('static', filename='images/imagesforhomepage/japan.jpg') }}" class="slide">
+<img src="{{ url_for('static', filename='images/imagesforhomepage/m_Phuket_tv_destination_img_1_l_629_1005.webp') }}" class="slide">
+<img src="{{ url_for('static', filename='images/imagesforhomepage/maldives-island-beach-tropical-landscape-600nw-2547983501.webp') }}" class="slide">
+
+
+</div>
+
+<div class="hero-content">
+
+<h1>Find your perfect travel partner</h1>
+
+<h3>Journey together, explore further</h3>
+
+<div class="hero-search">
+
+<form action="{{ url_for('match.search') }}" method="GET">
+
+    <input type="text" name="q" placeholder="Where do you want to travel?" required>
+
+    <button type="submit">Search</button>
+
+</form>
+
+</div>
+<p>
+Find Your Perfect Travel Companion – Plan trips, share adventures,
+and connect with like-minded travelers.
+</p>
+
+
+
+</div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="how-it-works">
+
+<h2>How MapMyBuddy Works</h2>
+
+<div class="steps">
+
+<div class="step-card">
+
+<img src="{{ url_for('static', filename='images/image_for_work/followers_11390519.png') }}">
+
+<h3>SignUp</h3>
+
+<p>Create your profile & set preferences.</p>
+
+</div>
+
+
+<div class="step-card">
+
+<img src="{{ url_for('static', filename='images/image_for_work/person_15487649.png') }}">
+
+
+<h3>Find aMatch</h3>
+
+<p>Find travelers with the same route and travel date.</p>
+
+</div>
+
+
+<div class="step-card">
+
+<img src="{{ url_for('static', filename='images/image_for_work/delay_12528845.png') }}">
+
+
+<h3>Plan Your Trip</h3>
+
+<p>Collaborate and plan your itinerary.</p>
+
+</div>
+
+
+<div class="step-card">
+
+<img src="{{ url_for('static', filename='images/image_for_work/partnership_9246239.png') }}">
+
+<h3>Travel Together</h3>
+
+<p>Meet, share costs and travel safely.</p>
+
+</div>
+
+
+
+</section>
+<!-- Major Travelling Places -->
+    <section class="places-carousel">
+        <h2>Major Travelling Places in India</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev">❮</button>
+    
+            <div class="carousel-track">
+                <!-- Place cards -->
+                <!-- Each card has .place-card structure -->
+                <!-- Add 15 cards -->
+                <!-- SAMPLE CARDS BELOW (you'll add images later) -->
+                
+                <div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/bibi-ka-maqbara-photo2.jpg') }}" alt="Bibi Ka Maqbara">
+    <div class="place-info">
+        <h3>Bibi Ka Maqbara</h3>
+        <p>Chhatrapati Sambhajinagar</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Mumbai_03-2016_30_Gateway_of_India.jpg') }}" alt="Gateway of India">
+    <div class="place-info">
+        <h3>Gateway of India</h3>
+        <p>Mumbai, Maharashtra</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/indiagate.jpg') }}" alt="India Gate">
+    <div class="place-info">
+        <h3>India Gate</h3>
+        <p>New Delhi</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/tajmahal.webp') }}" alt="Taj Mahal">
+    <div class="place-info">
+        <h3>Taj Mahal</h3>
+        <p>Agra, Uttar Pradesh</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/hampi.jpg') }}" alt="Hampi Ruins">
+    <div class="place-info">
+        <h3>Hampi Ruins</h3>
+        <p>Hampi, Karnataka</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/1_Jaisalmer_istock_1929884010.jpg') }}" alt="Jaisalmer Fort">
+    <div class="place-info">
+        <h3>Jaisalmer Fort</h3>
+        <p>Rajasthan</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/alleppey-backwater-tour.jpg') }}" alt="Alleppey Backwaters">
+    <div class="place-info">
+        <h3>Alleppey Backwaters</h3>
+        <p>Kerala</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/ladakh.jpg') }}" alt="Leh Ladakh">
+    <div class="place-info">
+        <h3>Leh-Ladakh</h3>
+        <p>Jammu & Kashmir</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/darj.jpg') }}" alt="Darjeeling Hills">
+    <div class="place-info">
+        <h3>Darjeeling Hills</h3>
+        <p>West Bengal</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/baga.avif') }}" alt="Goa Beach">
+    <div class="place-info">
+        <h3>Baga Beach</h3>
+        <p>Goa</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/varanasi.jpg') }}" alt="Ghats of Varanasi">
+    <div class="place-info">
+        <h3>Ghats of Varanasi</h3>
+        <p>Uttar Pradesh</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/rishikesh.jpg') }}" alt="Rishikesh">
+    <div class="place-info">
+        <h3>Rishikesh</h3>
+        <p>Uttarakhand</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Udaipur_City_Palace.jpg') }}" alt="City Palace">
+    <div class="place-info">
+        <h3>City Palace</h3>
+        <p>Udaipur, Rajasthan</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/gulmarg-jummu-kashmir-baner.jpg') }}" alt="Gulmarg">
+    <div class="place-info">
+        <h3>Gulmarg</h3>
+        <p>Kashmir</p>
+    </div>
+</div>
+
+<div class="place-card">
+    <img src="{{ url_for('static', filename='images/major_travellingplaces_images/Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg') }}" alt="Living Root Bridges">
+    <div class="place-info">
+        <h3>Living Root Bridges</h3>
+        <p>Meghalaya</p>
+    </div>
+</div>
+    
+            <button class="carousel-btn next">❯</button>
+        </div>
+    </section>
+
+
+
+    <!-- Mobile App Promo -->
+    <section class="promo">
+        <div class="promo-text">
+            <h2>Find A Travel Buddy, Share Costs & Experiences</h2>
+            <p>Tired of traveling alone? Connect, plan tours, and travel together.</p>
+            <p>Make new friends, share stories, and discover the world together.</p>
+            <p>Travel farther, laugh louder, spend less.</p>
+        </div>
+        
+        <div class="promo-phone">
+            <div class="mobile-frame">
+                <div class="mobile-slideshow">
+
+<img src="{{ url_for('static', filename='images/major_travellingplaces_images/indiagate.jpg') }}">
+
+<img src="{{ url_for('static', filename='images/imagesforhomepage/24387.jpg') }}">
+
+<img src="{{ url_for('static', filename='images/major_travellingplaces_images/1_Jaisalmer_istock_1929884010.jpg') }}">
+
+<img src="{{ url_for('static', filename='images/major_travellingplaces_images/tajmahal.webp') }}">
+
+<img src="{{ url_for('static', filename='images/major_travellingplaces_images/gulmarg-jummu-kashmir-baner.jpg') }}">
+
+<img src="{{ url_for('static', filename='images/imagesforhomepage/japan.jpg') }}">
+
+<img src="{{ url_for('static', filename='images/imagesforhomepage/maldives-island-beach-tropical-landscape-600nw-2547983501.webp') }}">
+
+</div>
+            </div>
+        </div>
+        
+    </section>
+    <!-- Why Section -->
+<section class="why">
+    
+    <h2>Why MapMyBuddy is the Best Place for Finding a Travel Partner</h2>
+    
+    <p>
+        Our platform connects real travelers, helps you save costs, 
+        and lets you explore with confidence.
+    </p>
+
+</section>
+{% endblock %}

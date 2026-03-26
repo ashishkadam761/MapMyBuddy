@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="page-container">
+  <h2 class="page-title">Edit Trip</h2>
+
+  <div class="form-box">
+    <form method="POST">
+
+      <label>From</label>
+<input type="text" name="from_location" value="{{ trip.from_location }}" required>
+
+<label>To</label>
+<input type="text" name="to_location" value="{{ trip.to_location }}" required>
+
+      <label>Date</label>
+      <input type="date" name="date" value="{{ trip.date }}" required>
+
+      <label>Budget</label>
+      <input type="text" name="budget" value="{{ trip.budget }}" required>
+
+      <label>Travel Style</label>
+      <select name="travel_style">
+        <option value="Adventure" {% if trip.travel_style=='Adventure' %}selected{% endif %}>Adventure</option>
+        <option value="Luxury" {% if trip.travel_style=='Luxury' %}selected{% endif %}>Luxury</option>
+        <option value="Budget" {% if trip.travel_style=='Budget' %}selected{% endif %}>Budget</option>
+      </select>
+
+      <button type="submit">Update Trip</button>
+
+    </form>
+  </div>
+</section>
+{% endblock %}
