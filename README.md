@@ -1,8 +1,8 @@
-# ✨ MapMyBuddy – Travel Companion Finder (AWS Deployed)
+# ✨ MapMyBuddy – Travel Companion Finder 
 
 MapMyBuddy is a **full-stack cloud deployed travel companion platform** that helps users find people travelling on the same route and date, connect with them, chat, and plan trips together.
 
-This project demonstrates **real-world full-stack development + AWS cloud deployment + DevOps basics**.
+This project demonstrates **real-world full-stack development **.
 
 ---
 
@@ -13,8 +13,7 @@ This project demonstrates **real-world full-stack development + AWS cloud deploy
 - 🤝 Smart trip matching algorithm  
 - 💬 Real-time chat between travellers  
 - 📨 Trip requests & notifications system  
-- 🗺️ Interactive map integration  
-- ☁️ Deployed on AWS EC2 cloud server  
+- 🗺️ Interactive map integration    
 - 🔒 Production-ready architecture  
 
 ---
@@ -23,7 +22,7 @@ This project demonstrates **real-world full-stack development + AWS cloud deploy
 
 The application follows a **full-stack MVC architecture**.
 
-**Client → Flask Server → Database → AWS Cloud**
+**Client → Flask Server → Database → User
 
 Architecture Goals:
 
