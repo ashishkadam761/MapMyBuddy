@@ -1,24 +1,15 @@
-<<<<<<< HEAD
 # 🌍 MapMyBuddy – Travel Companion Finder
-=======
-# ✨ MapMyBuddy – Travel Companion Finder 
->>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 MapMyBuddy is a **full-stack travel companion finder web application** that helps travellers discover and connect with people travelling on similar routes and dates.
 
-<<<<<<< HEAD
 The platform allows users to create travel plans, find matching travellers, send connection requests, communicate through chat, and coordinate journeys together.
 
 The main objective of MapMyBuddy is to make travelling safer, more social, and cost-effective by helping users find reliable travel companions.
-=======
-This project demonstrates **real-world full-stack development **.
->>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 ---
 
 # ✨ Key Features
 
-<<<<<<< HEAD
 ## 👤 User Authentication
 
 - User registration
@@ -26,32 +17,18 @@ This project demonstrates **real-world full-stack development **.
 - Password hashing
 - Session-based authentication
 - User profile management
-=======
-- 👤 Secure user authentication system  
-- 🧭 Create and manage travel trips  
-- 🤝 Smart trip matching algorithm  
-- 💬 Real-time chat between travellers  
-- 📨 Trip requests & notifications system  
-- 🗺️ Interactive map integration    
-- 🔒 Production-ready architecture  
->>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
----
 
 ## 🧳 Trip Management
 
 Users can:
 
-<<<<<<< HEAD
 - Create new trips
-- View their planned journeys
+- View planned journeys
 - Edit trip details
 - Delete trips
-=======
-**Client → Flask Server → Database → User
->>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
-Trip details include:
+Trip information includes:
 
 - Starting location
 - Destination
@@ -59,7 +36,6 @@ Trip details include:
 - Budget
 - Travel style
 
----
 
 ## 🤝 Smart Travel Matching
 
@@ -69,13 +45,13 @@ MapMyBuddy matches travellers based on:
 - Same destination
 - Same travel date
 
+
 Users can:
 
 - Discover matching travellers
 - View traveller profiles
 - Send travel requests
 
----
 
 ## 📨 Request & Notification System
 
@@ -86,9 +62,8 @@ Users can:
 - Reject requests
 - View request status notifications
 
-Chat access is enabled after successful request acceptance.
+Chat access is available after request acceptance.
 
----
 
 ## 💬 Traveller Chat System
 
@@ -96,11 +71,10 @@ Connected travellers can:
 
 - Open conversations
 - Send messages
-- View previous conversations
+- View previous messages
 
-Messages are stored in the database for future access.
+Messages are stored in the database.
 
----
 
 ## 🗺️ Interactive Travel Map
 
@@ -108,9 +82,8 @@ The application provides a map interface where users can:
 
 - View traveller locations
 - Explore trip details
-- Discover nearby travelling users visually
+- Discover travelling users visually
 
----
 
 ## 👤 Profile Management
 
@@ -121,74 +94,78 @@ Users can:
 - Select travel preferences
 - Upload profile pictures
 
+
 ---
 
 # 🏗️ Application Architecture
 
 MapMyBuddy follows a **Full Stack MVC Architecture**.
 
-```
 User
- |
- |
+
+↓
+
 Frontend
 (HTML + CSS + JavaScript)
- |
- |
+
+↓
+
 Flask Application
 (Python Backend)
- |
- |
+
+↓
+
 SQLAlchemy ORM
- |
- |
+
+↓
+
 SQLite Database
-```
+
 
 ---
 
 # 📂 Project Structure
 
-```
 MapMyBuddy
 
 │
-├── app.py                    # Main Flask application
+├── app.py
 │
-├── config.py                 # Application configuration
+├── config.py
 │
-├── extensions.py             # Database and migration setup
+├── extensions.py
 │
-├── models/                   # Database models
-│   ├── user.py
-│   ├── trip.py
-│   ├── request.py
-│   ├── message.py
-│   ├── notification.py
-│   └── location.py
+├── models/
+│ ├── user.py
+│ ├── trip.py
+│ ├── request.py
+│ ├── message.py
+│ ├── notification.py
+│ └── location.py
 │
-├── routes/                   # Application routes
-│   ├── auth_routes.py
-│   ├── match_routes.py
-│   └── chat_routes.py
+├── routes/
+│ ├── auth_routes.py
+│ ├── match_routes.py
+│ └── chat_routes.py
 │
-├── templates/                # HTML templates
+├── templates/
 │
 ├── static/
-│   ├── css/                 # CSS files
-│   ├── js/                  # JavaScript files
-│   └── images/              # Application images
+│ ├── css/
+│ ├── js/
+│ └── images/
 │
-├── migrations/              # Database migration files
+├── migrations/
 │
-├── requirements.txt         # Python dependencies
+├── requirements.txt
 │
-└── .env                     # Environment variables
-```
+└── .env
+
 
 ---
 
 # 🛠️ Technology Stack
+
 
 ## Frontend
 
@@ -243,6 +220,7 @@ MapMyBuddy
 
 # 📦 Python Libraries Used
 
+
 | Library | Purpose |
 |---|---|
 | Flask | Backend web framework |
@@ -252,15 +230,18 @@ MapMyBuddy
 | Alembic | Migration engine |
 | Werkzeug | Password security and file handling |
 | Jinja2 | HTML template rendering |
-| python-dotenv | Environment variable management |
-| Gunicorn | Production WSGI server |
-| Requests | HTTP request handling |
+| python-dotenv | Environment variables |
+| Gunicorn | Production server support |
+| Requests | HTTP requests |
+
 
 ---
 
 # 🗄️ Database Design
 
-MapMyBuddy uses SQLite with SQLAlchemy ORM.
+
+MapMyBuddy uses **SQLite database with SQLAlchemy ORM**.
+
 
 ## Users Table
 
@@ -278,7 +259,7 @@ Stores:
 
 Stores:
 
-- User trip details
+- User trips
 - Source location
 - Destination
 - Travel date
@@ -322,6 +303,7 @@ Stores:
 - Latitude
 - Longitude
 
+
 ---
 
 # 🚀 Local Installation
@@ -330,167 +312,69 @@ Stores:
 ## 1. Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MapMyBuddy.git
+git clone https://github.com/ashishkadam761/MapMyBuddy.git
 
 cd MapMyBuddy
-```
 
 
 ## 2. Create Virtual Environment
-
-```bash
 python -m venv venv
-```
-
-
-## 3. Activate Virtual Environment
-
-
-### Windows
-
-```bash
+3. Activate Environment
 venv\Scripts\activate
-```
 
-
-### Linux/Mac
-
-```bash
+Linux/Mac
 source venv/bin/activate
-```
-
-
-## 4. Install Dependencies
-
-```bash
+4. Install Dependencies
 pip install -r requirements.txt
-```
+5. Configure Environment Variables
 
+Create .env file:
 
-## 5. Configure Environment Variables
-
-Create a `.env` file:
-
-```
 SECRET_KEY=your_secret_key
-```
-
-
-## 6. Database Setup
+6. Database Setup
 
 Initialize migration:
 
-```bash
 flask db init
-```
-
 
 Create migration:
 
-```bash
 flask db migrate
-```
-
 
 Apply migration:
 
-```bash
 flask db upgrade
-```
-
-
-## 7. Run Application
-
-```bash
+7. Run Application
 python app.py
-```
 
+Open:
 
-Open in browser:
-
-```
 http://localhost:5000
-```
-
----
-
-# 📸 Application Screenshots
-
-
-## 🏠 Homepage
-
-<<<<<<< HEAD
-![Homepage](static/images/UI/MapMyBuddy%20(1).png)
-
-![Homepage](static/images/UI/MapMyBuddy%20(2).png)
-
-![Homepage](static/images/UI/MapMyBuddy%20(3).png)
-
-![Homepage](static/images/UI/MapMyBuddy%20(4).png)
-
-
----
-
-## 📊 Dashboard
-
-![Dashboard](static/images/UI/MapMyBuddy%20(5).png)
-
-
----
-
-## ➕ Create Trip
-
-![Create Trip](static/images/UI/MapMyBuddy%20(6).png)
-
-
----
-
-## 🤝 Matches
-
-![Matches](static/images/UI/MapMyBuddy%20(7).png)
-
-
----
-
-## 🔔 Notifications
-
-![Notifications](static/images/UI/MapMyBuddy%20(8).png)
-
-
----
-
-## 📨 Requests
-
-![Requests](static/images/UI/MapMyBuddy%20(9).png)
-
-
----
-
-## 🗺️ Map
-
-![Map](static/images/UI/MapMyBuddy%20(10).png)
-
-
----
-
-## 💬 Chat
-
-![Chat](static/images/UI/MapMyBuddy%20(12).png)
-
-
----
-
-## 🔐 Login / Signup
-
-![Authentication](static/images/UI/MapMyBuddy%20(13).png)
-
-
----
-
-# 🎯 Learning Outcomes
+📸 Application Screenshots
+🏠 Homepage
+static/images/UI/MapMyBuddy (1).png
+static/images/UI/MapMyBuddy (2).png
+static/images/UI/MapMyBuddy (3).png
+static/images/UI/MapMyBuddy (4).png
+📊 Dashboard
+static/images/UI/MapMyBuddy (5).png
+➕ Create Trip
+static/images/UI/MapMyBuddy (6).png
+🤝 Matches
+static/images/UI/MapMyBuddy (7).png
+🔔 Notifications
+static/images/UI/MapMyBuddy (8).png
+📨 Requests
+static/images/UI/MapMyBuddy (9).png
+🗺️ Map
+static/images/UI/MapMyBuddy (10).png
+💬 Chat
+static/images/UI/MapMyBuddy (12).png
+🔐 Login / Signup
+static/images/UI/MapMyBuddy (13).png
+🎯 Learning Outcomes
 
 Through this project, I implemented:
-
 
 ✅ Full-stack web development
 
@@ -516,28 +400,30 @@ Through this project, I implemented:
 
 ✅ Git based project management
 
-
----
-
-# 🔮 Future Enhancements
+🔮 Future Enhancements
 
 Possible future improvements:
 
-- Real-time chat using Flask-SocketIO and WebSockets
-- Google Maps API integration
-- Live location tracking
-- AI-based travel recommendations
-- Cloud deployment
-- Mobile application
+Real-time chat using Flask-SocketIO and WebSockets
+Google Maps API integration
+Live location tracking
+AI-based travel recommendations
+Cloud deployment
+Mobile application
+👨‍💻 Developer
+
+Ashish Kadam
+
+B.Tech Information Technology
 
 
 ---
 
-# 👨‍💻 Developer
+After saving README:
 
-**Ashish Kadam**
+Run:
 
-B.Tech Information Technology
-=======
--------------------Made by Ashish Kadam
->>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
+```powershell
+git add README.md
+git commit -m "Resolved README merge conflict"
+git push origin main
