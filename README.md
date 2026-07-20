@@ -311,68 +311,80 @@ Stores:
 
 ## 1. Clone Repository
 
-```bash
+
 git clone https://github.com/ashishkadam761/MapMyBuddy.git
 
 cd MapMyBuddy
 
 
 ## 2. Create Virtual Environment
-python -m venv venv
-3. Activate Environment
-venv\Scripts\activate
+- python -m venv venv
+## 3. Activate Environment
+Windows
+- venv\Scripts\activate
 
 Linux/Mac
-source venv/bin/activate
-4. Install Dependencies
+- source venv/bin/activate
+## 4. Install Dependencies
 pip install -r requirements.txt
-5. Configure Environment Variables
+## 5. Configure Environment Variables
 
 Create .env file:
 
-SECRET_KEY=your_secret_key
-6. Database Setup
+- SECRET_KEY=your_secret_key
+## 6. Database Setup
 
 Initialize migration:
 
-flask db init
+- flask db init
 
 Create migration:
 
-flask db migrate
+- flask db migrate
 
 Apply migration:
 
-flask db upgrade
-7. Run Application
-python app.py
+- flask db upgrade
+## 7. Run Application
+- python app.py
 
 Open:
 
-http://localhost:5000
-📸 Application Screenshots
-🏠 Homepage
-static/images/UI/MapMyBuddy (1).png
-static/images/UI/MapMyBuddy (2).png
-static/images/UI/MapMyBuddy (3).png
-static/images/UI/MapMyBuddy (4).png
-📊 Dashboard
-static/images/UI/MapMyBuddy (5).png
-➕ Create Trip
-static/images/UI/MapMyBuddy (6).png
+- http://localhost:5000
+
+## 📸 Application Screenshots
+## 🏠 Homepage
+<img src="./static/images/UI/MapMyBuddy%20(1).png" width="700">
+
+<img src="./static/images/UI/MapMyBuddy%20(2).png" width="700">
+
+<img src="./static/images/UI/MapMyBuddy%20(3).png" width="700">
+
+<img src="./static/images/UI/MapMyBuddy%20(4).png" width="700">
+
+## 📊 Dashboard
+<img src="./static/images/UI/MapMyBuddy%20(5).png" width="700">
+## ➕ Create Trip
+<img src="./static/images/UI/MapMyBuddy%20(6).png" width="700">
+
 🤝 Matches
-static/images/UI/MapMyBuddy (7).png
-🔔 Notifications
-static/images/UI/MapMyBuddy (8).png
-📨 Requests
-static/images/UI/MapMyBuddy (9).png
-🗺️ Map
-static/images/UI/MapMyBuddy (10).png
-💬 Chat
-static/images/UI/MapMyBuddy (12).png
-🔐 Login / Signup
-static/images/UI/MapMyBuddy (13).png
-🎯 Learning Outcomes
+<img src="./static/images/UI/MapMyBuddy%20(7).png" width="700">
+
+## 🔔 Notifications
+<img src="./static/images/UI/MapMyBuddy%20(8).png" width="700">
+## 📨 Requests
+<img src="./static/images/UI/MapMyBuddy%20(9).png" width="700">
+## 🗺️ Map
+<img src="./static/images/UI/MapMyBuddy%20(10).png" width="700">
+
+## 💬 Chat
+<img src="./static/images/UI/MapMyBuddy%20(12).png" width="700">
+
+## 🔐 Login / Signup
+<img src="./static/images/UI/MapMyBuddy%20(13).png" width="700">
+
+
+## 🎯 Learning Outcomes
 
 Through this project, I implemented:
 
@@ -400,7 +412,7 @@ Through this project, I implemented:
 
 ✅ Git based project management
 
-🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 Possible future improvements:
 
@@ -410,7 +422,7 @@ Live location tracking
 AI-based travel recommendations
 Cloud deployment
 Mobile application
-👨‍💻 Developer
+## 👨‍💻 Developer
 
 Ashish Kadam
 
@@ -419,11 +431,3 @@ B.Tech Information Technology
 
 ---
 
-After saving README:
-
-Run:
-
-```powershell
-git add README.md
-git commit -m "Resolved README merge conflict"
-git push origin main
