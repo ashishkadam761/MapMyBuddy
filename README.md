@@ -1,15 +1,24 @@
+<<<<<<< HEAD
 # 🌍 MapMyBuddy – Travel Companion Finder
+=======
+# ✨ MapMyBuddy – Travel Companion Finder 
+>>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 MapMyBuddy is a **full-stack travel companion finder web application** that helps travellers discover and connect with people travelling on similar routes and dates.
 
+<<<<<<< HEAD
 The platform allows users to create travel plans, find matching travellers, send connection requests, communicate through chat, and coordinate journeys together.
 
 The main objective of MapMyBuddy is to make travelling safer, more social, and cost-effective by helping users find reliable travel companions.
+=======
+This project demonstrates **real-world full-stack development **.
+>>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 ---
 
 # ✨ Key Features
 
+<<<<<<< HEAD
 ## 👤 User Authentication
 
 - User registration
@@ -17,6 +26,15 @@ The main objective of MapMyBuddy is to make travelling safer, more social, and c
 - Password hashing
 - Session-based authentication
 - User profile management
+=======
+- 👤 Secure user authentication system  
+- 🧭 Create and manage travel trips  
+- 🤝 Smart trip matching algorithm  
+- 💬 Real-time chat between travellers  
+- 📨 Trip requests & notifications system  
+- 🗺️ Interactive map integration    
+- 🔒 Production-ready architecture  
+>>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 ---
 
@@ -24,10 +42,14 @@ The main objective of MapMyBuddy is to make travelling safer, more social, and c
 
 Users can:
 
+<<<<<<< HEAD
 - Create new trips
 - View their planned journeys
 - Edit trip details
 - Delete trips
+=======
+**Client → Flask Server → Database → User
+>>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
 
 Trip details include:
 
@@ -397,6 +419,7 @@ http://localhost:5000
 
 ## 🏠 Homepage
 
+<<<<<<< HEAD
 ![Homepage](static/images/UI/MapMyBuddy%20(1).png)
 
 ![Homepage](static/images/UI/MapMyBuddy%20(2).png)
@@ -515,3 +538,6 @@ Possible future improvements:
 **Ashish Kadam**
 
 B.Tech Information Technology
+=======
+-------------------Made by Ashish Kadam
+>>>>>>> 4dbf2f2293f89b02d1703b28b614cba42c095282
