@@ -1,22 +1,23 @@
-from flask import Flask, render_template,session, redirect, url_for,request
+from flask import Flask, render_template, session, redirect, url_for, request, flash
 from config import Config
-from extensions import db  # import the db from extensions
-from flask import request, redirect, url_for, flash
+from extensions import db, migrate
 from werkzeug.utils import secure_filename
 import os
 
 
-
 # ---------------- APP SETUP ----------------
 app = Flask(__name__)
+
 app.config.from_object(Config)
 
-# Initialize db with the app
 db.init_app(app)
+migrate.init_app(app, db)
+
+
 from routes.auth_routes import auth
 app.register_blueprint(auth)
 
-app.secret_key = "supersecretkey"
+app.secret_key = app.config["SECRET_KEY"]
 
 # ---------------- IMPORT MODELS ----------------
 # Import models AFTER db is initialized
